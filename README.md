@@ -26,20 +26,26 @@
 
 ## 1. Executive Summary
 
-**SahayID** (*Critical Medical Access*) is a privacy-first digital medical identity infrastructure designed for emergency healthcare triage and authorized clinical inquiry. 
+**SahayID** (*Critical Medical Access*) is an emergency-first digital medical identity and personal medical records platform designed for rapid emergency healthcare triage, authorized clinical inquiry, and patient-controlled health information management.
 
-In acute medical crises—such as unconscious trauma victims, cardiac emergencies, or severe anaphylaxis—first responders and hospital clinicians face a critical information vacuum. Simultaneously, public exposure of raw medical records violates basic patient privacy.
+SahayID addresses two closely connected gaps in everyday healthcare:
+1. **Emergency Information Vacuum**: During acute medical crises—such as unconscious trauma victims, cardiac emergencies, or severe anaphylaxis—first responders and hospital clinicians cannot obtain life-saving clinical details (blood group, drug allergies, active medications) if the patient is unable to communicate.
+2. **Fragmented Personal Medical Records**: Outside emergencies, patients routinely have to carry physical folders of medical reports to every doctor or hospital visit, or hunt through scattered records across WhatsApp, email, hospital portals, and multiple devices.
 
-SahayID resolves this tension by providing:
+By combining a **zero-knowledge digital medical identity** with a **unified personal medical record platform**, SahayID bridges emergency triage and everyday clinical continuity. SahayID is designed to **complement existing digital health infrastructure such as ABHA/ABDM** rather than replace it—serving as a practical, patient-centric layer for instant emergency access and personal record organization.
+
+### Implemented Core Capabilities
 1. **Zero-Knowledge Emergency QR Codes**: Scannable QR cards that encode **only** an unguessable routing gateway URL—never embedding raw personal or medical data inside the physical QR code.
 2. **Dual Access Model**:
    - **Emergency Break-Glass Gateway**: Intended for first responders and paramedics without account credentials; enforces emergency acknowledgement, identity disclosure, clinical reasoning, 10-minute ephemeral tokens, and strictly throttled access to critical lifesaving data only.
-   - **Normal Authorized Doctor Access**: Intended for licensed, verified medical practitioners; enforces multi-field credentials, verification status checks, explicit access confirmation, and access to full clinical records.
+   - **Normal Authorized Doctor Access**: Intended for licensed, verified medical practitioners; enforces multi-field credentials, verification status checks, explicit consent/OTP confirmation, and access to full clinical records.
 3. **Emergency Data Tiering**: Strict separation between critical triage data (blood group, life-threatening allergies, acute conditions, active medications, next-of-kin contacts) and full medical history (surgical history, psychiatric consultations, private physician notes).
 4. **Admin Verification & Oversight Portal**: Secure administrative console (`/admin`) for evaluating medical licenses and managing physician verification status (`pending`, `verified`, `rejected`).
 5. **Bilateral Audit Logging**: Immutable audit records in `access_logs` differentiating between `EMERGENCY_BREAK_GLASS`, `DOCTOR_ACCESS`, and `CONSENT_OTP_ACCESS`.
 6. **Progressive Web App (PWA)**: Native install prompt support, offline asset caching, and mobile responsiveness.
 7. **Production Ready & Multi-Database**: Seamless deployment on Vercel and Supabase PostgreSQL with SSL pooling.
+
+> **Note on Planned Features**: Document storage and sharing capabilities under **Medical Vault** are currently **planned/proposed** and are not yet implemented in the application. See [Medical Vault (Planned Feature)](#medical-vault-planned-feature) for details.
 
 ---
 
@@ -63,6 +69,11 @@ SahayID resolves this tension by providing:
 - **Unconscious or Incapacitated Patients**: Victims of road accidents, strokes, or diabetic shock cannot communicate blood types, drug allergies, or current prescriptions.
 - **Lethal Blind Treatment**: Administering common drugs (e.g., Penicillin, Cephalosporins, NSAIDs) or incompatible blood transfusions without known patient history causes preventable fatalities.
 - **The Public Privacy Hazard**: Traditional medical alert bracelets or naive QR code systems print sensitive clinical data in plaintext, exposing private medical histories to anyone nearby.
+
+### Fragmented Medical Files & Routine Clinical Visits
+- **Carrying Physical Folders**: Patients routinely have to carry physical files, lab printouts, and imaging films whenever they visit a doctor or hospital.
+- **Scattered Digital Reports**: Medical documents are often dispersed across WhatsApp chats, email attachments, separate hospital portals, and different devices, making longitudinal medical history hard to assemble during consultations.
+- **Planned Resolution**: SahayID's proposed **Medical Vault** (planned feature) aims to unify personal medical documents in one patient-owned digital location with consent-based doctor sharing.
 
 ### The SahayID Architectural Solution
 ```
