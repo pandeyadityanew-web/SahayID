@@ -490,6 +490,29 @@ The following capabilities are **future enhancements** beyond the initial Medica
 - **Medical report timeline and comparison**: Visualizing longitudinal lab values and trends across multiple report dates.
 - **DICOM support and medical imaging viewer**: Native handling and viewing of standard medical imaging studies.
 
+### Proposed Architecture (Medical Vault)
+> **Proposed Design Only**: The table below outlines the planned technical architecture for Medical Vault. Private Supabase Storage and document-sharing endpoints are **not yet integrated** into the application.
+
+| Component | Proposed technology |
+|---|---|
+| **Backend** | Python + Flask |
+| **Database** | PostgreSQL |
+| **File storage** | Private Supabase Storage |
+| **Frontend** | HTML, CSS, JavaScript |
+| **Deployment** | Vercel |
+| **Authorization** | Patient ownership and explicit doctor consent |
+
+### Security and privacy principles
+The planned Medical Vault implementation will adhere to the following strict security and privacy design requirements:
+- **No Public Storage**: Medical documents must never be stored in publicly accessible buckets.
+- **Server-Side Ownership Enforcement**: Enforce patient ownership and server-side authorization on every document operation.
+- **Short-Lived Signed URLs**: Use short-lived signed URLs for authorized document preview and download access.
+- **Strict Upload Validation**: Validate uploaded file types, MIME types, actual file content, and file sizes before persisting files.
+- **Consent-Scoped Doctor Access**: Restrict doctor access strictly to documents explicitly shared by the patient.
+- **Comprehensive Auditability**: Maintain immutable audit records for document uploads, views, downloads, sharing, and deletion.
+- **Break-Glass Isolation**: Emergency break-glass access must **not** automatically grant access to the complete Medical Vault.
+- **Zero-Knowledge QR Codes**: QR codes must never contain actual medical documents or sensitive medical information.
+
 ---
 
 ## 12. Academic Prototype Context & Real-World Considerations
@@ -500,7 +523,37 @@ The following capabilities are **future enhancements** beyond the initial Medica
 - **Emergency Triage Intent**: The break-glass feature is engineered for acute resuscitation and triage contexts where patient consent cannot be obtained.
 - **Simulated Telephony Alerts**: Access events are logged to the database rather than triggering live outbound SMS/cellular alerts to emergency contacts.
 
-### Future Roadmap
+### Development Roadmap
+
+**Phase 1 — Existing SahayID foundation** *(Implemented)*
+- Patient registration and authentication.
+- Digital medical identity.
+- QR-based emergency access.
+- Emergency break-glass workflow.
+- Doctor registration and verification.
+- Admin verification portal.
+- Database-backed audit trail.
+
+**Phase 2 — Medical Vault MVP (Planned)**
+- Secure document uploads.
+- Document categorization and metadata.
+- Document preview and download.
+- Document management.
+- Chronological organization.
+
+**Phase 3 — Controlled document sharing (Planned)**
+- Patient-authorized document sharing.
+- Verified doctor access.
+- Access expiry and revocation.
+- Document access audit trail.
+
+**Phase 4 — Advanced capabilities (Future)**
+- OCR.
+- AI-assisted report summaries.
+- Medical report comparison and trends.
+- DICOM support.
+
+### Long-Term Ecosystem Interoperability Goals
 - **FHIR / HL7 Interoperability**: Bi-directional synchronization with Fast Healthcare Interoperability Resources standards.
 - **National Registry Single Sign-On**: Integration with institutional identity providers (e.g., ABDM / NHS digital identity gateways) for instant practitioner verification.
 - **Automated Next-of-Kin Cellular Alerts**: Automated Twilio integration to dispatch SMS alerts with GPS coordinates whenever emergency verification occurs.
