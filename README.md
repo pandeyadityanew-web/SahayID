@@ -458,6 +458,40 @@ python test_consent_otp.py
 
 ---
 
+## Medical Vault (Planned Feature)
+
+> **Status: Planned / Proposed** — The Medical Vault feature described below is currently in the design and planning stage. Document uploads, previews, sharing, OCR, AI summaries, and DICOM viewing are **not yet implemented** in the current codebase.
+
+Patients frequently have their medical reports scattered across physical folders, WhatsApp messages, email attachments, separate hospital portals, and different devices. **Medical Vault** is a planned SahayID capability designed to let patients keep their personal medical documents organized in one secure, patient-owned digital location—so they do not need to carry physical reports everywhere or search through multiple apps to find their medical history during doctor visits.
+
+### Supported document categories (proposed)
+- **Blood reports**: CBC, lipid profile, blood sugar, thyroid reports.
+- **Radiology**: X-rays, MRI, CT scans, ultrasound.
+- **Prescriptions**: Outpatient and specialist medication prescriptions.
+- **Diagnostic reports**: ECG, pathology, biopsy.
+- **Discharge summaries**: Hospitalization and procedure discharge notes.
+- **Vaccination records**: Immunization certificates and schedules.
+- **Other relevant medical documents**: Referrals, insurance health summaries, or clinical letters.
+
+### Proposed functionality
+- Upload documents directly from a phone or computer.
+- Support PDF, JPG, and PNG formats initially.
+- Categorize documents by clinical type.
+- Add structured metadata including report date, hospital/laboratory name, and an optional description.
+- View, preview, download, and delete personal documents.
+- Organize records chronologically for quick review during consultations.
+- Share selected documents with verified doctors only after explicit patient authorization.
+- Maintain a clear, auditable record of document access.
+
+### Future possibilities
+The following capabilities are **future enhancements** beyond the initial Medical Vault release and are not yet implemented:
+- **OCR-based text extraction**: Extracting searchable text from scanned lab reports and prescriptions.
+- **AI-assisted report summarization**: Generating patient-friendly or clinician-ready summaries of uploaded reports.
+- **Medical report timeline and comparison**: Visualizing longitudinal lab values and trends across multiple report dates.
+- **DICOM support and medical imaging viewer**: Native handling and viewing of standard medical imaging studies.
+
+---
+
 ## 12. Academic Prototype Context & Real-World Considerations
 
 ### Prototype Scope & Academic Disclaimers
